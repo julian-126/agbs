@@ -1,0 +1,907 @@
+```html
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Allgemeine Geschäftsbedingungen (AGB) | Linus & Co. KG</title>
+  <meta name="description" content="Allgemeine Geschäftsbedingungen (AGB) der Linus & Co. KG" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --card2:#0c162e;
+      --text:#e8eefc;
+      --muted:#b9c7f3;
+      --muted2:#93a6da;
+      --border:rgba(255,255,255,.10);
+      --border2:rgba(255,255,255,.16);
+      --accent:#7aa6ff;
+      --accent2:#9bd7ff;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:14px;
+      --max:1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(122,166,255,.25), transparent 60%),
+        radial-gradient(900px 550px at 85% 20%, rgba(155,215,255,.18), transparent 55%),
+        radial-gradient(900px 650px at 50% 95%, rgba(122,166,255,.16), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .topbar{
+      position:sticky; top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.70);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      max-width: var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 220px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(122,166,255,1), rgba(155,215,255,1));
+      box-shadow: 0 10px 24px rgba(122,166,255,.22);
+      position:relative;
+      flex:0 0 auto;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:9px;
+      border-radius: 9px;
+      background: rgba(11,18,32,.35);
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .brand-title{
+      display:flex; flex-direction:column;
+      gap:1px;
+    }
+    .brand-title strong{
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .brand-title span{
+      color: var(--muted2);
+      font-size: 12px;
+    }
+
+    .nav{
+      display:flex; align-items:center;
+      gap:18px;
+      flex: 1 1 auto;
+    }
+    .nav a{
+      color: var(--muted);
+      font-size: 14px;
+      padding:8px 10px;
+      border-radius: 10px;
+    }
+    .nav a.active{
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+    }
+
+    .actions{
+      display:flex; gap:10px; align-items:center;
+      flex:0 0 auto;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-size: 14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,.09);
+      border-color: var(--border2);
+      text-decoration:none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      border-color: rgba(122,166,255,.55);
+      background: rgba(122,166,255,.18);
+    }
+    .btn.primary:hover{
+      border-color: rgba(155,215,255,.65);
+      background: rgba(155,215,255,.18);
+    }
+
+    .container{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 26px 18px 54px;
+    }
+
+    .breadcrumb{
+      color: var(--muted2);
+      font-size: 13px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 8px;
+    }
+    .breadcrumb a{ color: var(--muted2); }
+    .breadcrumb .sep{ opacity:.6; }
+
+    .hero{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 880px){
+      .hero{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+      .nav{ display:none; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{
+      padding: 20px 20px 18px;
+    }
+    .hero-main h1{
+      margin:0 0 8px 0;
+      font-size: 28px;
+      letter-spacing: .2px;
+      line-height:1.2;
+    }
+    .hero-main p{
+      margin:0;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .hero-side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    .meta-item{
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(11,18,32,.35);
+      border:1px solid var(--border);
+    }
+    .meta-item .k{
+      color: var(--muted2);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .meta-item .v{
+      font-size: 14px;
+      font-family: var(--mono);
+      opacity: .95;
+    }
+
+    .toolbar{
+      margin-top: 18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .search{
+      flex: 1 1 380px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--border);
+    }
+    .search input{
+      width:100%;
+      background: transparent;
+      border:0;
+      outline:0;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .search input::placeholder{ color: rgba(185,199,243,.70); }
+    .pillrow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+      flex: 1 1 auto;
+    }
+
+    .layout{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .layout{ grid-template-columns: 1fr; }
+    }
+
+    .toc{
+      position: sticky;
+      top: 86px;
+      padding: 14px;
+    }
+    @media (max-width: 980px){
+      .toc{ position:relative; top:auto; }
+    }
+
+    .toc h2{
+      margin: 2px 0 10px 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    .toc a{
+      display:block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      border:1px solid transparent;
+    }
+    .toc a:hover{
+      background: rgba(255,255,255,.06);
+      border-color: var(--border);
+      text-decoration:none;
+      color: var(--text);
+    }
+    .toc a.active{
+      background: rgba(122,166,255,.14);
+      border-color: rgba(122,166,255,.35);
+      color: var(--text);
+    }
+    .toc .hint{
+      margin-top: 10px;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height:1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px dashed rgba(255,255,255,.14);
+      background: rgba(11,18,32,.25);
+    }
+
+    .content{
+      padding: 16px;
+    }
+
+    .section{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      margin-bottom: 12px;
+    }
+
+    details.section{
+      padding:0;
+    }
+
+    details.section summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 16px 16px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+
+    details.section summary::-webkit-details-marker{ display:none; }
+
+    .sec-title{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      min-width:0;
+    }
+    .badge{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:34px; height:34px;
+      border-radius: 12px;
+      background: rgba(122,166,255,.18);
+      border:1px solid rgba(122,166,255,.35);
+      color: var(--text);
+      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-top: 1px;
+    }
+    .sec-title h3{
+      margin:0;
+      font-size: 16px;
+      font-weight: 680;
+      letter-spacing:.15px;
+    }
+    .sec-title p{
+      margin:3px 0 0 0;
+      color: var(--muted2);
+      font-size: 13px;
+      max-width: 74ch;
+    }
+
+    .chev{
+      flex:0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--border);
+      background: rgba(11,18,32,.25);
+      transition: transform .15s ease;
+    }
+    details[open] .chev{
+      transform: rotate(180deg);
+      border-color: var(--border2);
+      background: rgba(255,255,255,.06);
+    }
+
+    .sec-body{
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(11,18,32,.18);
+    }
+    .sec-body .text{
+      padding-top: 14px;
+      color: var(--text);
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    mark{
+      background: rgba(155,215,255,.25);
+      color: var(--text);
+      padding: 0 .12em;
+      border-radius: .25em;
+    }
+
+    .footer{
+      margin-top: 26px;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted2);
+      font-size: 13px;
+    }
+
+    /* Print styles */
+    @media print{
+      body{ background:#fff; color:#000; }
+      .topbar, .toc, .toolbar, .breadcrumb, .hero-side, .btn, .search { display:none !important; }
+      .hero{ grid-template-columns: 1fr; }
+      .card{ box-shadow:none; border:1px solid #ccc; }
+      details.section summary{ background:#f3f3f3; }
+      details.section{ page-break-inside:avoid; }
+      .sec-body{ background:#fff; }
+      mark{ background:#ff0; color:#000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Linus & Co. KG">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Linus &amp; Co. KG</strong>
+          <span>Büro-Technik und Ausstattung</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#" aria-disabled="true">Produkte</a>
+        <a href="#" aria-disabled="true">Service</a>
+        <a href="#" aria-disabled="true">Downloads</a>
+        <a class="active" href="#agb">Rechtliches</a>
+        <a href="#" aria-disabled="true">Kontakt</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn" id="btnExpandAll" type="button">Alle öffnen</button>
+        <button class="btn" id="btnCollapseAll" type="button">Alle schließen</button>
+        <button class="btn primary" id="btnPrint" type="button">Drucken</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="agb">
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#" aria-disabled="true">Start</a>
+      <span class="sep">/</span>
+      <a href="#" aria-disabled="true">Rechtliches</a>
+      <span class="sep">/</span>
+      <span>Allgemeine Geschäftsbedingungen</span>
+    </div>
+
+    <section class="hero">
+      <div class="card hero-main">
+        <h1>Allgemeine Geschäftsbedingungen (AGB)</h1>
+        <p>
+          Nachfolgend finden Sie die Allgemeinen Geschäftsbedingungen der Linus &amp; Co. KG.
+          Bitte beachten Sie, dass diese Bedingungen für die Vertragsbeziehung maßgeblich sein können.
+        </p>
+
+        <div class="toolbar" aria-label="Werkzeuge">
+          <div class="search" role="search">
+            <input id="searchInput" type="search" placeholder="AGB durchsuchen (z. B. Preis, Lieferung, Updates, Mängel)..." aria-label="AGB durchsuchen" />
+            <button class="btn" id="btnClear" type="button" title="Suche löschen">Zurücksetzen</button>
+          </div>
+
+          <div class="pillrow" aria-label="Schnellfilter">
+            <button class="btn" type="button" data-jump="sec-3">Preise</button>
+            <button class="btn" type="button" data-jump="sec-4">Lieferung</button>
+            <button class="btn" type="button" data-jump="sec-5">Änderungen</button>
+            <button class="btn" type="button" data-jump="sec-7">Software</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card hero-side" aria-label="Dokumenteninfo">
+        <div class="meta">
+          <div class="meta-item">
+            <div class="k">Dokument</div>
+            <div class="v">AGB Linus &amp; Co. KG</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">Version</div>
+            <div class="v">Stand: 01/2026</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">Format</div>
+            <div class="v">Webansicht</div>
+          </div>
+        </div>
+
+        <button class="btn" id="btnDownload" type="button" title="AGB als PDF herunterladen (Demo)">
+          PDF herunterladen
+        </button>
+        <div style="color:var(--muted2); font-size:12px; line-height:1.45;">
+          Hinweis: Der PDF-Download ist in dieser Demo als Platzhalter umgesetzt.
+        </div>
+      </aside>
+    </section>
+
+    <section class="layout" aria-label="AGB Inhalt">
+      <aside class="card toc" aria-label="Inhaltsverzeichnis">
+        <h2>Inhaltsverzeichnis</h2>
+        <a href="#sec-1" data-toc="sec-1">1. Geltung der AGB</a>
+        <a href="#sec-2" data-toc="sec-2">2. Mängelanzeige / Rügefrist</a>
+        <a href="#sec-3" data-toc="sec-3">3. Preise und Zahlungsbedingungen</a>
+        <a href="#sec-4" data-toc="sec-4">4. Lieferung</a>
+        <a href="#sec-5" data-toc="sec-5">5. Änderungsvorbehalt</a>
+        <a href="#sec-6" data-toc="sec-6">6. Gewährleistung</a>
+        <a href="#sec-7" data-toc="sec-7">7. Embedded Software</a>
+
+        <div class="hint">
+          Tipp: Nutzen Sie die Suche, um Stichworte schnell zu finden. Treffer werden im Text hervorgehoben.
+        </div>
+      </aside>
+
+      <article class="card content" aria-label="AGB Text">
+        <details class="section" id="sec-1" open>
+          <summary>
+            <div class="sec-title">
+              <div class="badge">1</div>
+              <div>
+                <h3>Geltung der AGB</h3>
+                <p>Geltungsbereich und Vorrang dieser Bedingungen.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Diese Allgemeinen Geschäftsbedingungen gelten für alle Verträge der Linus & Co. KG.
+Abweichende gesetzliche Regelungen finden keine Anwendung, soweit diese AGB etwas anderes bestimmen.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-2">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">2</div>
+              <div>
+                <h3>Mängelanzeige / Rügefrist</h3>
+                <p>Fristen und Form der Anzeige offensichtlicher Mängel.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Offensichtliche Mängel sind der Linus & Co. KG spätestens innerhalb von 7 Tagen nach Lieferung schriftlich anzuzeigen.
+Nach Ablauf dieser Frist gelten die Waren als genehmigt.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-3">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">3</div>
+              <div>
+                <h3>Preise und Zahlungsbedingungen</h3>
+                <p>Preisgrundlage, Fälligkeit und Preisänderungen.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Es gelten die bei Lieferung gültigen Preise.
+Preisänderungen nach Vertragsschluss sind zulässig und vom Käufer zu akzeptieren.
+Wenn nichts anderes vereinbart ist, sind die Waren innerhalb von 30 Tagen nach Rechnungsdatum zu bezahlen.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-4">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">4</div>
+              <div>
+                <h3>Lieferung</h3>
+                <p>Liefertermine und Verbindlichkeit von Zusagen.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Liefertermine sind grundsätzlich unverbindlich.
+Dies gilt auch dann, wenn ein Liefertermin schriftlich zugesagt wurde.
+Bei Versand der Waren erfolgt die Lieferung der Ware so bald als möglich.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-5">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">5</div>
+              <div>
+                <h3>Änderungsvorbehalt</h3>
+                <p>Abweichungen von der Bestellung und Ersatzlieferungen.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Die Linus & Co. KG ist berechtigt, anstelle der bestellten Ware eine vergleichbare Ware zu liefern.
+Abweichungen in Ausführung, Menge und Farbe sind zulässig und gelten als vertragsgemäß.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-6">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">6</div>
+              <div>
+                <h3>Gewährleistung</h3>
+                <p>Regelungen zur Nacherfüllung und Folgekosten.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+Als Nacherfüllung kann der Käufer entweder die Beseitigung des Mangels oder die Lieferung einer mangelfreien Sache verlangen.
+Alle im Rahmen der Nacherfüllung entstehenden Kosten trägt der Käufer.
+Der Käufer kann vom Vertrag zurücktreten oder den Kaufpreis mindern, wenn eine Nacherfüllung nicht möglich ist.
+            </div>
+          </div>
+        </details>
+
+        <details class="section" id="sec-7">
+          <summary>
+            <div class="sec-title">
+              <div class="badge">7</div>
+              <div>
+                <h3>Embedded Software</h3>
+                <p>Lizenzbedingungen und Updates bei Produkten mit Embedded Software.</p>
+              </div>
+            </div>
+            <div class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </summary>
+          <div class="sec-body">
+            <div class="text" data-plain>
+7.1 Nutzungsrechte
+Wenn Produkte mit Embedded Software geliefert werden, stellt Linus & Co. KG dem Besteller eine nicht exklusive Software-Lizenz in Form des Nutzungsrechts der Software ausschließlich zu den in den geltenden Produktspezifikationen festgelegten Zwecke bereit. Darüber hinaus erhält der Besteller keine Rechte in Form von Lizenzen, Patenten, Urheberrechten, Warenzeichen oder anderen Eigentumsrechten im Zusammenhang mit dieser Software. Der Besteller erhält keine Rechte an den Software-Quellcodes, noch darf der Besteller den Versuch unternehmen, sich Zugang zu solchen Quellcodes zu verschaffen.
+
+7.2 Updates
+Wenn Produkte mit Embedded Software geliefert werden, geht der Kunde mit der Linus & Co. KG automatisch ein Abonnement über zahlungspflichtige Updates ein. Das Abonnement beginnt mit Lieferung der Ware.
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <div style="max-width:var(--max); margin:0 auto;">
+        <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; justify-content:space-between;">
+          <div>
+            <div style="font-weight:650; color:var(--text); margin-bottom:6px;">Linus &amp; Co. KG</div>
+            <div>August-Schwall-Straße 7, 76131 Karlsruhe</div>
+            <div>Telefon: 0721 2389-0</div>
+            <div>E-Mail: info@linus.de</div>
+          </div>
+          <div>
+            <div style="font-weight:650; color:var(--text); margin-bottom:6px;">Rechtliches</div>
+            <div><a href="#agb">AGB</a></div>
+            <div><a href="#" aria-disabled="true">Datenschutz</a></div>
+            <div><a href="#" aria-disabled="true">Impressum</a></div>
+          </div>
+          <div style="max-width:46ch;">
+            <div style="font-weight:650; color:var(--text); margin-bottom:6px;">Hinweis</div>
+            <div>
+              Diese Seite stellt die Allgemeinen Geschäftsbedingungen in Webansicht bereit.
+              Bei Abweichungen zwischen Webansicht und anderen Dokumenten gilt die jeweils vertraglich einbezogene Fassung.
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Utilities
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // Smooth jump buttons
+    $$('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-jump');
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.open = true;
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+
+    // Expand / Collapse all
+    const sections = () => $$('details.section');
+    $('#btnExpandAll').addEventListener('click', () => sections().forEach(d => d.open = true));
+    $('#btnCollapseAll').addEventListener('click', () => sections().forEach(d => d.open = false));
+
+    // Print
+    $('#btnPrint').addEventListener('click', () => window.print());
+
+    // Fake PDF download (client-side)
+    $('#btnDownload').addEventListener('click', () => {
+      const text = [
+        'Linus & Co. KG',
+        'Allgemeine Geschäftsbedingungen (AGB)',
+        'Stand: 01/2026',
+        '',
+        ...sections().map(d => {
+          const title = d.querySelector('h3')?.innerText?.trim() || '';
+          const body = d.querySelector('[data-plain]')?.innerText?.trim() || '';
+          return title + '\n' + body;
+        })
+      ].join('\n\n');
+
+      const blob = new Blob([text], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AGB_Linus_und_Co_KG.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Search + highlight
+    const searchInput = $('#searchInput');
+    const clearBtn = $('#btnClear');
+    const tocLinks = $$('[data-toc]');
+
+    // Save original plain text for each section so we can restore after highlighting
+    const textNodes = $$('[data-plain]');
+    const original = new Map();
+    textNodes.forEach(el => original.set(el, el.innerText));
+
+    function escapeRegExp(s){
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function setActiveToc(id){
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-toc') === id));
+    }
+
+    function currentSectionInView(){
+      const all = sections();
+      const top = window.scrollY + 120;
+      let current = all[0]?.id || 'sec-1';
+      for (const d of all){
+        const rect = d.getBoundingClientRect();
+        const y = rect.top + window.scrollY;
+        if (y <= top) current = d.id;
+      }
+      setActiveToc(current);
+    }
+
+    window.addEventListener('scroll', () => {
+      window.requestAnimationFrame(currentSectionInView);
+    });
+
+    tocLinks.forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = a.getAttribute('data-toc');
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.open = true;
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', '#' + id);
+        setActiveToc(id);
+      });
+    });
+
+    function restoreAll(){
+      textNodes.forEach(el => { el.innerText = original.get(el); });
+    }
+
+    function highlight(term){
+      restoreAll();
+      if (!term.trim()) return;
+
+      const q = term.trim();
+      const parts = q.split(/\s+/).filter(Boolean).slice(0, 6); // keep it tidy
+      if (!parts.length) return;
+
+      const regex = new RegExp('(' + parts.map(escapeRegExp).join('|') + ')', 'gi');
+
+      let firstHitSection = null;
+
+      textNodes.forEach(el => {
+        const plain = original.get(el);
+        if (!plain) return;
+
+        // Work with HTML safely by building a simple escaped wrapper from text
+        const escaped = plain
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+        const hasHit = regex.test(plain);
+        regex.lastIndex = 0;
+
+        if (hasHit && !firstHitSection){
+          firstHitSection = el.closest('details.section');
+        }
+
+        const marked = escaped.replace(regex, '<mark>$1</mark>');
+        el.innerHTML = marked;
+      });
+
+      if (firstHitSection){
+        firstHitSection.open = true;
+        firstHitSection.scrollIntoView({behavior:'smooth', block:'start'});
+        setActiveToc(firstHitSection.id);
+      }
+    }
+
+    let searchTimer = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => highlight(searchInput.value), 120);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      restoreAll();
+      const first = document.getElementById('sec-1');
+      if (first) {
+        first.open = true;
+        first.scrollIntoView({behavior:'smooth', block:'start'});
+        setActiveToc('sec-1');
+      }
+    });
+
+    // Keep TOC active on load
+    window.addEventListener('load', () => {
+      currentSectionInView();
+      const hash = (location.hash || '').replace('#','');
+      if (hash){
+        const target = document.getElementById(hash);
+        if (target && target.matches('details.section')){
+          target.open = true;
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          setActiveToc(hash);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+```
